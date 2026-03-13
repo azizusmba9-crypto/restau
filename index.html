@@ -1,0 +1,197 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Azka</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+    --gold:#d4af37;
+    --gold-soft:#f5d77a;
+    --dark:#0e0f13;
+    --card:rgba(255,255,255,0.08);
+    --border:rgba(212,175,55,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:'Poppins',sans-serif;color:#fff;background:url('g1.jpg') center/cover no-repeat fixed}
+.container{width:95%;max-width:1200px;margin:auto}
+.overlay{min-height:100vh;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.85));padding:20px 10px 50px}
+.header{text-align:center;margin-bottom:20px}
+.brand{font-family:'Playfair Display',serif;font-size:38px;letter-spacing:2px;margin:0}
+.brand span{color:var(--gold);text-shadow:0 0 12px rgba(212,175,55,.6)}
+.tagline{margin-top:8px;font-weight:300;opacity:.9}
+.divider{width:100px;height:3px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:3px}
+.main-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:var(--card);backdrop-filter:blur(14px);border-radius:18px;padding:15px;border:1px solid var(--border);box-shadow:0 15px 40px rgba(0,0,0,.5)}
+.card-title{margin:0 0 12px 0;font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.card-title span{font-size:13px;font-weight:300;opacity:.75}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.menu-block{display:flex;flex-direction:column;gap:8px}
+.section-title{font-size:17px;font-weight:600;color:var(--gold-soft);border-left:3px solid var(--gold);padding-left:6px}
+.food-image{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:2px solid var(--border);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.items-group{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:6px}
+.item-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px;padding:4px 3px;border-bottom:1px dashed rgba(255,255,255,.08)}
+.item-row:last-child{border-bottom:none}
+.dish-name{font-weight:600;font-size:13px}
+.dish-price{font-weight:700;color:var(--gold-soft);font-size:13px}
+.qty{width:50px;padding:4px;border-radius:6px;border:none;text-align:center;font-weight:700}
+.total{margin-top:12px;text-align:center;font-size:18px;font-weight:700;color:var(--gold)}
+.form-group{margin:8px 0}
+.form-group label{display:block;font-size:13px;margin-bottom:4px;opacity:.9}
+.input,.select,.textarea{width:100%;padding:8px 10px;border-radius:8px;border:none;font-family:'Poppins',sans-serif}
+.textarea{resize:vertical}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery{margin-top:15px}
+.gallery-title{font-weight:600;margin-bottom:6px;color:var(--gold-soft)}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gallery-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;box-shadow:0 6px 15px rgba(0,0,0,.35);transition:.3s}
+.gallery-grid img:hover{transform:scale(1.03)}
+.actions{text-align:center;margin-top:20px;display:flex;justify-content:center}
+.btn{padding:12px 36px;font-size:16px;font-weight:700;border:none;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,#ff7a59,#ff3d2e);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.card:hover { transform: translateY(-3px); transition:0.3s; }
+
+/* Responsive */
+@media(max-width:900px){
+  .main-grid{grid-template-columns:1fr;}
+  .menu-grid{grid-template-columns:1fr;}
+[11-03-2026 20:56] Aziz Kamel: .gallery-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .main-grid{grid-template-columns:1fr;}
+  .menu-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;}
+}
+</style>
+<script>
+function updateTotal(){
+ let total=0;
+ const prix={"Burger simple":200,"Burger double viande":350,"Pasta poulet":500,"Pasta crevettes":1000,"Seafood nrml":1200,"Seafood crevettes":2000,"Steak nrml":1500,"Steak légumes":1700,"Salade simple":300,"Salade César":600,"Chocolate Cake":300,"Cake morjan":450};
+ document.querySelectorAll('.qty').forEach(input=>{
+ let val=parseInt(input.value)||0;
+ let name=input.getAttribute('name').replace('quantite[','').replace(']','');
+ total+=(prix[name]||0)*val;
+ });
+ document.getElementById('totalDisplay').innerText="Total: "+total+" DA";
+}
+</script>
+</head>
+<body>
+<div class="overlay">
+<div class="container">
+<header class="header">
+<h1 class="brand">Restaurant <span>Azka</span></h1>
+<div class="tagline">Cuisine savoureuse • Ambiance élégante • Service premium</div>
+<div class="divider"></div>
+</header>
+
+<form method="POST" action="confirmation.php">
+<div class="main-grid">
+
+<!-- COMMANDE (الأطباق مع السعر والكمية) -->
+<section class="card">
+<h2 class="card-title">Commande</h2>
+<div class="menu-grid">
+  <!-- BURGER -->
+  <div class="menu-block">
+    <div class="section-title">Burger</div>
+    <img src="burger.jpg" class="food-image">
+    <div class="items-group">
+      <div class="item-row"><div class="dish-name">Burger simple</div><div class="dish-price">200 DA</div><input class="qty" type="number" name="quantite[Burger simple]" min="0" value="0" oninput="updateTotal()"></div>
+      <div class="item-row"><div class="dish-name">Burger double viande</div><div class="dish-price">350 DA</div><input class="qty" type="number" name="quantite[Burger double viande]" min="0" value="0" oninput="updateTotal()"></div>
+    </div>
+  </div>
+  <!-- PASTA -->
+  <div class="menu-block">
+    <div class="section-title">Pasta</div>
+    <img src="pasta.jpg" class="food-image">
+    <div class="items-group">
+      <div class="item-row"><div class="dish-name">Pasta poulet</div><div class="dish-price">500 DA</div><input class="qty" type="number" name="quantite[Pasta poulet]" min="0" value="0" oninput="updateTotal()"></div>
+      <div class="item-row"><div class="dish-name">Pasta crevettes</div><div class="dish-price">1000 DA</div><input class="qty" type="number" name="quantite[Pasta crevettes]" min="0" value="0" oninput="updateTotal()"></div>
+    </div>
+  </div>
+  <!-- SALADE -->
+  <div class="menu-block">
+    <div class="section-title">Salade</div>
+    <img src="salad.jpg" class="food-image">
+    <div class="items-group">
+      <div class="item-row"><div class="dish-name">Salade simple</div><div class="dish-price">300 DA</div><input class="qty" type="number" name="quantite[Salade simple]" min="0" value="0" oninput="updateTotal()"></div>
+      <div class="item-row"><div class="dish-name">Salade César</div><div class="dish-price">600 DA</div><input class="qty" type="number" name="quantite[Salade César]" min="0" value="0" oninput="updateTotal()"></div>
+    </div>
+  </div>
+  <!-- SEAFOOD -->
+  <div class="menu-block">
+    <div class="section-title">Seafood</div>
+    <img src="seafood.jpg" class="food-image">
+    <div class="items-group">
+      <div class="item-row"><div class="dish-name">Seafood nrml</div><div class="dish-price">1200 DA</div><input class="qty" type="number" name="quantite[Seafood nrml]" min="0" value="0" oninput="updateTotal()"></div>
+      <div class="item-row"><div class="dish-name">Seafood crevettes</div><div class="dish-price">2000 DA</div><input class="qty" type="number" name="quantite[Seafood crevettes]" min="0" value="0" oninput="updateTotal()"></div>
+    </div>
+  </div>
+  <!-- STEAK -->
+<div class="menu-block">
+    <div class="section-title">Steak</div>
+    <img src="steak.jpg" class="food-image">
+    <div class="items-group">
+      <div class="item-row"><div class="dish-name">Steak nrml</div><div class="dish-price">1500 DA</div><input class="qty" type="number" name="quantite[Steak nrml]" min="0" value="0" oninput="updateTotal()"></div>
+      <div class="item-row"><div class="dish-name">Steak légumes</div><div class="dish-price">1700 DA</div><input class="qty" type="number" name="quantite[Steak légumes]" min="0" value="0" oninput="updateTotal()"></div>
+    </div>
+  </div>
+  <!-- CAKE -->
+  <div class="menu-block">
+    <div class="section-title">Cake</div>
+    <img src="cake.jpg" class="food-image">
+    <div class="items-group">
+      <div class="item-row"><div class="dish-name">Chocolate Cake</div><div class="dish-price">300 DA</div><input class="qty" type="number" name="quantite[Chocolate Cake]" min="0" value="0" oninput="updateTotal()"></div>
+      <div class="item-row"><div class="dish-name">Cake morjan</div><div class="dish-price">450 DA</div><input class="qty" type="number" name="quantite[Cake morjan]" min="0" value="0" oninput="updateTotal()"></div>
+    </div>
+  </div>
+</div>
+<div id="totalDisplay" class="total">Total: 0 DA</div>
+</section>
+
+<!-- RESERVATION مع صور المطعم والفقرة التوضيحية -->
+<section class="card">
+<h2 class="card-title">Réservation</h2>
+<div class="form-group"><label>Nom complet</label><input class="input" type="text" name="nom" required></div>
+<div class="form-group"><label>Téléphone</label><input class="input" type="tel" name="telephone" required></div>
+<div class="grid-2">
+<div class="form-group"><label>Date</label><input class="input" type="date" name="date" required></div>
+<div class="form-group"><label>Heure</label><input class="input" type="time" name="heure" required></div>
+</div>
+<div class="form-group">
+<label>Nombre de personnes</label>
+<select class="select" name="personnes">
+<option>1 personne</option>
+<option>2 personnes</option>
+<option>3 personnes</option>
+<option>4 personnes</option>
+<option>5 personnes</option>
+<option>6 personnes</option>
+<option>7+ personnes</option>
+</select>
+</div>
+<div class="form-group"><label>Remarques</label><textarea class="textarea" name="remarques" rows="4"></textarea></div>
+
+<h3 class="gallery-title">Notre Restaurant</h3>
+<div class="gallery-grid">
+<img src="g2.jpg" alt="Restaurant 1">
+<img src="g3.jpg" alt="Restaurant 2">
+<img src="g4.jpg" alt="Restaurant 3">
+</div>
+
+<p style="margin-top:15px; font-size:13px; opacity:0.85;">
+Ce site a été créé par <strong>Aziz Kamel</strong>. Il s'agit d'un site de démonstration et ce portfolio est purement fictif. Il présente un exemple de mon premier projet web afin de montrer mes compétences en mise en page, responsive design et intégration de formulaires.
+</p>
+</section>
+
+</div>
+<div class="actions"><button class="btn" type="submit">Commander & Réserver</button></div>
+<div class="footer-note" style="text-align:center;">Contact :<br>Numéro téléphone : 0556 69 32 43<br>Email : azkart.studio@gmail.com</div>
+</form>
+</div>
+</div>
+<script>updateTotal();</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<?php
+// afficher.php
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Confirmation Commande</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;padding:20px}
+h1{color:#d4af37;text-align:center}
+.table{width:100%;border-collapse:collapse;margin-top:15px}
+.table th,.table td{border:1px solid rgba(212,175,55,0.5);padding:8px;text-align:left}
+.total{margin-top:15px;font-size:18px;font-weight:bold;color:#ff7a59}
+</style>
+</head>
+<body>
+
+<h1>Votre commande est bien recu </h1>
+
+<h2>Informations du client :</h2>
+<ul>
+    <li><strong>Nom:</strong> <?= htmlspecialchars($nom) ?></li>
+    <li><strong>Téléphone:</strong> <?= htmlspecialchars($telephone) ?></li>
+    <li><strong>Date:</strong> <?= htmlspecialchars($date) ?></li>
+    <li><strong>Heure:</strong> <?= htmlspecialchars($heure) ?></li>
+    <li><strong>Nombre de personnes:</strong> <?= htmlspecialchars($personnes) ?></li>
+    <li><strong>Remarques:</strong> <?= nl2br(htmlspecialchars($remarques)) ?></li>
+</ul>
+
+<h2>Commande :</h2>
+<table class="table">
+<tr>
+    <th>Plat</th>
+    <th>Quantité</th>
+    <th>Prix unitaire</th>
+    <th>Total</th>
+</tr>
+<?php foreach($commande as $plat => 
+
+<tr>
+    <td><?= htmlspecialchars($plat) ?></td>
+    <td><?= intval($qty) ?></td>
+    <td><?= $prixUnit ?> DA</td>
+    <td><?= $totalPlat ?> DA</td>
+</tr>
+<?php 
+    endif;
+endforeach; ?>
+</table>
+
+<div class="total">Prix total: <?= $total ?> DA</div>
+
+</body>
+</html>
